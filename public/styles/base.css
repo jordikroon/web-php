@@ -1,6 +1,5 @@
 /*
- * Design tokens, reset and utilities for every page (but classic design pages,
- * i.e. the manual, for now).
+ * Design tokens, reset and utilities for every page.
  * Load it before the page's own stylesheet.
  *
  * Everything here is in a cascade layer, so any unlayered page rule wins over

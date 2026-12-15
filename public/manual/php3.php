@@ -1,12 +1,10 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'manual/php3.php';
 require_once __DIR__ . '/../../include/prepend.inc';
-site_header('PHP Version 3 Documentation', ['classic' => true]);
+site_header('PHP Version 3 Documentation');
 ?>
 
-<h1 style="text-align: center;">PHP Version 3</h1>
-
-<h1>Table of Contents</h1>
+<h2>Table of Contents</h2>
 
 <ol>
   <li><a href="#introduction">Introduction</a></li>

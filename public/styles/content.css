@@ -2,14 +2,20 @@
  * The standard page layout (see include/content-layout.inc):
  * a title band, a body column and an optional sidebar.
  *
- * Every page uses it unless it passes ['layout' => 'custom'] to site_header(),
- * or uses the classic design (the manual, for now, via ['classic' => true]).
+ * Every page uses it unless it passes ['layout' => 'custom'] to site_header().
  */
 
 /* --- Tokens ------------------------------------------------------------- */
 
+/*
+ * Content pages are for reading, so text keeps the strength the old site had
+ * (#333 on #f2f2f2, about 11:1), and secondary text stays at least as strong
+ * as its grays (about 8:1): the paper design changes hues, not intensity.
+ * (Unlayered, so these win over base.css's tokens in both themes.)
+ */
 :root {
-    --body: color-mix(in srgb, var(--ink) 80%, var(--paper));
+    --body: color-mix(in srgb, var(--ink) 93%, var(--paper));
+    --muted: color-mix(in srgb, var(--ink) 80%, var(--paper));
     --security: #b42318;
     --link: #336699;
     --link-hover: var(--accent-fg);
@@ -18,6 +24,31 @@
 :root.dark {
     --security: #f97066;
     --link: #8fb4f5;
+}
+
+/*
+ * Code keeps its strength too: near-black text, and highlighting in the
+ * saturated hues the old site's code had (Prism's), each at least 5:1.
+ */
+:root {
+    --code-text: var(--ink);
+    --hl-comment: #5d6b7a;
+    --hl-function: #c0315a;
+    --hl-keyword: #0b6aa2;
+    --hl-string: #4a7a10;
+    --hl-variable: #a85a00;
+    --hl-operator: #865a2b;
+    --hl-number: #a1245e;
+}
+
+:root.dark {
+    --hl-comment: #a7b1bd;
+    --hl-function: #ff8ca6;
+    --hl-keyword: #7cc3f0;
+    --hl-string: #a9d97a;
+    --hl-variable: #ffb35e;
+    --hl-operator: #dcb88f;
+    --hl-number: #f28fc2;
 }
 
 /* --- Shell: title band and two-column layout ----------------------------- */
@@ -95,7 +126,7 @@
     /* Navigation stays in reach as you scroll; other sidebars scroll with the page. */
     .page-layout > .page-sidebar-nav {
         position: sticky;
-        top: 2rem;
+        top: calc(var(--sticky-header, 0px) + 2rem);
     }
 }
 
@@ -113,17 +144,17 @@
     }
 }
 
-/* A navigation sidebar sticks beside the body, so one taller than the window
-   scrolls on its own (and a long navigation list scrolls inside its panel). */
+/* A long navigation list scrolls inside its panel, beside the body (and the
+   sidebar as a whole does too, if several panels still don't fit). */
 @media (min-width: 64rem) {
     .page-layout > .page-sidebar-nav {
-        max-height: calc(100vh - 4rem);
+        max-height: calc(100vh - var(--sticky-header, 0px) - 4rem);
         overflow-y: auto;
         overscroll-behavior: contain;
     }
 
     .page-sidebar-nav .panel > .body {
-        max-height: calc(100vh - 10rem);
+        max-height: calc(100vh - var(--sticky-header, 0px) - 10rem);
         overflow-y: auto;
         overscroll-behavior: contain;
     }
@@ -140,20 +171,45 @@
     padding-block: 1.25rem;
 }
 
-.breadcrumbs ol {
+/* On larger devices, it stays at the top, along with the sidebar beside the
+   body. */
+@media (min-width: 64rem) {
+    :root:has(.page-header--compact) {
+        --sticky-header: 3.8125rem;
+        scroll-padding-top: calc(var(--sticky-header) + 1rem);
+    }
+
+    .page-header.page-header--compact {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--paper);
+    }
+}
+
+.page-header__bar {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem .5rem;
-    margin: 0 0 1rem;
-    padding: 0;
-    list-style: none;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem 2rem;
+    margin-bottom: 1rem;
     font-size: .875rem;
     line-height: 1.25rem;
     color: var(--muted);
 }
 
-.page-header--compact .breadcrumbs ol {
+.page-header--compact .page-header__bar {
     margin-bottom: 0;
+}
+
+.breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .breadcrumbs li + li::before {
@@ -162,12 +218,24 @@
     color: var(--draft);
 }
 
-.breadcrumbs a {
+.page-pager {
+    display: flex;
+    gap: 1.5rem;
+    margin-left: auto;
+}
+
+.breadcrumbs a,
+.page-pager a {
     color: inherit;
     text-decoration: none;
 }
 
-.breadcrumbs a:hover {
+.page-pager a {
+    color: var(--ink);
+}
+
+.breadcrumbs a:hover,
+.page-pager a:hover {
     color: var(--accent-fg);
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -314,9 +382,13 @@
 }
 
 
-.content :where(code,kbd,samp) {
+.content :where(code,kbd,samp,pre) {
     font-family: var(--font-mono);
     font-size: .875em;
+    /* The site's grayscale smoothing thins monospace text on macOS, which
+       washes out code and its colors. */
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
 }
 
 .content :not(pre) > code {
@@ -343,7 +415,7 @@
     background: var(--editor-canvas);
     color: var(--code-text);
     font-family: var(--font-mono);
-    font-size: .8125rem;
+    font-size: .875rem;
     line-height: 1.5rem;
     white-space: pre;
     tab-size: 4;
@@ -354,12 +426,12 @@
     font-size: inherit;
 }
 
-/* Prism (/styles/prism.css, where a page loads it): the same block, with the
-   homepage's code colors, line numbers and a quiet copy toolbar. */
+/* Prism (/styles/prism.css, where a page loads it): the same block, with
+   Prism's own hues (see --hl-*), line numbers and a quiet copy toolbar. */
 .content pre[class*="language-"],
 .content code[class*="language-"] {
     font-family: var(--font-mono);
-    font-size: .8125rem;
+    font-size: .875rem;
     line-height: 1.5rem;
     color: var(--code-text);
     text-shadow: none;
@@ -393,28 +465,32 @@
     background: none;
 }
 
-.content .token.comment {
-    color: var(--code-comment);
-    font-style: italic;
+.content .token:where(.comment, .prolog, .doctype, .cdata) {
+    color: var(--hl-comment);
 }
 
-.content .token.function,
-.content .token.builtin,
-.content .token.class-name {
-    color: var(--code-function);
+.content .token:where(.function, .class-name) {
+    color: var(--hl-function);
 }
 
-.content .token.keyword,
-.content .token.parameter,
-.content .token.variable,
-.content .token.boolean,
-.content .token.number {
-    color: var(--code-keyword);
+.content .token:where(.keyword, .atrule, .attr-value) {
+    color: var(--hl-keyword);
 }
 
-.content .token.string,
-.content .token.attr-value {
-    color: var(--code-string);
+.content .token:where(.string, .char, .attr-name, .builtin, .selector, .inserted) {
+    color: var(--hl-string);
+}
+
+.content .token:where(.variable, .parameter, .important, .regex) {
+    color: var(--hl-variable);
+}
+
+.content .token:where(.operator, .entity, .url) {
+    color: var(--hl-operator);
+}
+
+.content .token:where(.number, .boolean, .constant, .property, .symbol, .tag, .deleted) {
+    color: var(--hl-number);
 }
 
 .content div.code-toolbar {
@@ -683,14 +759,14 @@
     border-top: 1px solid var(--line);
 }
 
-.page-sidebar .body li a.active {
+.page-sidebar .body li a:is([aria-current], .active) {
     color: var(--accent-fg);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 2px;
 }
 
-.page-sidebar .body li:has(> a.active)::marker {
+.page-sidebar .body li:has(> a:is([aria-current], .active))::marker {
     color: var(--accent);
 }
 

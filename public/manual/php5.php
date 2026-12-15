@@ -1,10 +1,8 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'manual/php5.php';
 require_once __DIR__ . '/../../include/prepend.inc';
-site_header('PHP Version 5 Documentation', ['classic' => true]);
+site_header('PHP Version 5 Documentation');
 ?>
-
-<h1>Documentation for PHP 5</h1>
 
 <h2>Introduction</h2>
 <p>
