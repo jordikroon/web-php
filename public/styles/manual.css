@@ -449,7 +449,7 @@
 #usernotes .note {
     display: flow-root;
     margin-top: 1rem;
-    padding: 1rem 1.25rem;
+    padding: .875rem .75rem;
     border: 1px solid var(--line);
     border-radius: 1rem;
     background: var(--surface);
@@ -483,6 +483,7 @@
     display: inline;
     margin-left: .5rem;
     color: var(--muted);
+    white-space: nowrap;
 }
 
 #usernotes .note .date strong {
@@ -495,7 +496,7 @@
 }
 
 #usernotes .note .phpcode {
-    padding: .75rem 1rem;
+    padding: .625rem .75rem;
     border: 1px solid var(--line);
     border-radius: .75rem;
     background: var(--editor-canvas);
@@ -503,6 +504,17 @@
     font-size: .8125rem;
     line-height: 1.5rem;
     overflow-x: auto;
+}
+
+/* Shrink usernote horizontal padding on smaller devices. */
+@media (min-width: 40rem) {
+    #usernotes .note {
+        padding: 1rem 1.25rem;
+    }
+
+    #usernotes .note .phpcode {
+        padding: .75rem 1rem;
+    }
 }
 
 #usernotes .note .phpcode code {

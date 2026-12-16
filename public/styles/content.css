@@ -203,6 +203,14 @@
     margin-bottom: 0;
 }
 
+/* Hide breadcrumbs and pager on smaller devices */
+@media (width < 40rem) {
+    .page-header__bar,
+    .page-header.page-header--compact {
+        display: none;
+    }
+}
+
 .breadcrumbs ol {
     display: flex;
     flex-wrap: wrap;
@@ -788,7 +796,7 @@
     display: none;
 }
 
-@media (max-width: 63.9375rem) {
+@media (width < 64rem) {
     .page-sidebar-toggle {
         border: 1px solid var(--line);
         border-radius: 1rem;

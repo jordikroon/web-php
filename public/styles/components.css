@@ -347,6 +347,33 @@ body::after {
     color: var(--accent-fg);
 }
 
+/* Shrink nav buttons on smaller devices */
+@media (width < 40rem) {
+    .site-header__logo {
+        width: 3.5rem;
+        height: 1.75rem;
+    }
+
+    .site-header__actions {
+        gap: .375rem;
+    }
+
+    .icon-button {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+
+    .language-select__control {
+        height: 2.25rem;
+        max-width: 8rem;
+        padding-inline: .625rem 1.75rem;
+    }
+
+    .language-select__chevron {
+        right: .5rem;
+    }
+}
+
 @media (min-width: 64rem) {
     .site-header__nav {
         display: flex;
