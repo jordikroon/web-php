@@ -353,7 +353,9 @@ function manual_navigation_sidebar(array $setup): string {
         $html = '';
         foreach ($items as $item) {
             $current = $item['current'] ? ' aria-current="page"' : '';
-            $html .= "      <li><a href=\"{$item['link']}\"{$current}>{$item['title']}</a></li>\n";
+            // Let long namespaced names (Random\Engine\...) wrap after each separator.
+            $title = str_replace('\\', '\\<wbr>', $item['title']);
+            $html .= "      <li><a href=\"{$item['link']}\"{$current}>{$title}</a></li>\n";
         }
         return $html;
     };

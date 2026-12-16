@@ -733,6 +733,8 @@
 .page-sidebar .body li a {
     color: var(--muted);
     text-decoration: none;
+    /* Wrap a long unbroken name rather than spill out of the panel. */
+    overflow-wrap: anywhere;
 }
 
 .page-sidebar a:hover,
