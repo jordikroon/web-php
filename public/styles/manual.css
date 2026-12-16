@@ -92,6 +92,17 @@
     }
 }
 
+/* Where it's narrower, its panels are less padded instead. */
+@media (64rem <= width < 80rem) {
+    .docs .page-sidebar .panel {
+        padding-inline: 1rem;
+    }
+
+    .docs .page-sidebar .body :where(ul, ol) {
+        padding-left: 1rem;
+    }
+}
+
 /* Keep the same spacing for single-line items */
 @media (min-width: 64rem) {
     .docs .page-sidebar.page-sidebar-nav .body li {
@@ -449,6 +460,17 @@
 }
 
 .docs .content :where(div.note, div.warning, div.caution, div.tip, div.important) > strong:first-child + :where(p, .simpara, .para) {
+    margin-top: 0;
+}
+
+/* Notes are a blockquote instead, with their title ("Note:") in a paragraph of
+   its own. Space it like the others'. */
+.docs .content blockquote.note > p:first-child:has(> strong.note) {
+    margin-bottom: .25rem;
+    font-size: .875rem;
+}
+
+.docs .content blockquote.note > p:first-child:has(> strong.note) + * {
     margin-top: 0;
 }
 
