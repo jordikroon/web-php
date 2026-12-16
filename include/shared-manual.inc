@@ -385,7 +385,9 @@ function manual_navigation_pager(array $setup): array {
     $pager = [];
     foreach (['prev', 'next'] as $key) {
         if ($setup[$key][0] ?? false) {
-            $pager[$key] = ['title' => $setup[$key][1], 'link' => $setup[$key][0]];
+            // Long names can wrap after "-" and "_", as in the sidebar.
+            $title = str_replace(['-', '_'], ['-&#8203;', '_&#8203;'], $setup[$key][1]);
+            $pager[$key] = ['title' => $title, 'link' => $setup[$key][0]];
         }
     }
 

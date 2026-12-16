@@ -8,15 +8,31 @@
 /* The page's own title, in place of the title band's. */
 .docs .content :where(h1) {
     margin-top: 0;
-    font-size: 2.25rem;
+    font-size: 2rem;
     line-height: 2.5rem;
-    letter-spacing: -.045em;
+    letter-spacing: -.04em;
 }
 
 @media (min-width: 40rem) {
     .docs .content :where(h1) {
-        font-size: 2.75rem;
-        line-height: 3rem;
+        font-size: 2.25rem;
+        line-height: 2.75rem;
+    }
+}
+
+/* Treat functions, methods, or class names as code. */
+.docs .content h1.refname {
+    font-family: var(--font-mono);
+    font-size: 1.625rem;
+    line-height: 2rem;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 40rem) {
+    .docs .content h1.refname {
+        font-size: 2rem;
+        line-height: 2.5rem;
     }
 }
 
@@ -37,6 +53,7 @@
 .docs .content .refpurpose .refname {
     font-family: var(--font-mono);
     font-size: .9375em;
+    overflow-wrap: anywhere;
 }
 
 /* Section headings ("Description", "Parameters", ...) under the page title. */
@@ -63,6 +80,33 @@
 
 .docs .content p:empty {
     display: none;
+}
+
+/* --- Navigation ------------------------------------------------------------- */
+
+/* Function and method names are long, so the sidebar gets wider where there's
+   room, and a name that still wraps keeps its lines together. */
+@media (min-width: 80rem) {
+    .docs .page-layout:has(> .page-sidebar) {
+        grid-template-columns: minmax(0, 1fr) 20rem;
+    }
+}
+
+/* Keep the same spacing for single-line items */
+@media (min-width: 64rem) {
+    .docs .page-sidebar.page-sidebar-nav .body li {
+        padding-block: .25rem;
+        line-height: 1.25rem;
+    }
+}
+
+/* Wrap previous and next names. */
+.docs .page-pager {
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: 1.5rem;
+    row-gap: .25rem;
 }
 
 /* --- Synopses ------------------------------------------------------------- */
@@ -437,19 +481,23 @@
 /* --- User notes ------------------------------------------------------------- */
 
 #usernotes {
-    margin-top: 4rem;
+    margin-top: 7rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
 }
 
 #usernotes .head .title {
     margin: 0;
-    font-size: 1.5rem;
-    line-height: 2rem;
+    color: var(--muted);
+    font-size: 1.25rem;
+    line-height: 1.75rem;
 }
 
 #usernotes .count {
     margin-left: .5rem;
     color: var(--muted);
-    font-size: 1rem;
+    font-size: .875rem;
     font-weight: 400;
     letter-spacing: 0;
 }
@@ -460,8 +508,8 @@
     padding: .875rem .75rem;
     border: 1px solid var(--line);
     border-radius: 1rem;
-    background: var(--surface);
-    font-size: 1rem;
+    background: none;
+    font-size: .9375rem;
     line-height: 1.625rem;
 }
 
@@ -475,7 +523,7 @@
 }
 
 #usernotes .note > .name {
-    color: var(--ink);
+    color: var(--body);
     text-decoration: none;
 }
 
@@ -526,6 +574,7 @@
 }
 
 #usernotes .note .phpcode code {
+    filter: saturate(.35);
     padding: 0;
     border: 0;
     background: none;
@@ -580,7 +629,7 @@
 
 #usernotes .votes .tally {
     min-width: 1.75rem;
-    color: var(--ink);
+    color: var(--muted);
     font-weight: 500;
     text-align: center;
 }
