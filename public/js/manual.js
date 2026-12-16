@@ -160,8 +160,9 @@ function initJumpToSection(content) {
     }
 
     const items = [];
-    content.querySelectorAll('div[id] > h3, h3[id]').forEach((heading) => {
-        if (heading.closest('.contribute, #usernotes')) {
+    const pageTitle = content.querySelector('h1, h2, h3');
+    content.querySelectorAll('div[id] > :is(h2, h3).title, :is(h2, h3)[id]').forEach((heading) => {
+        if (heading === pageTitle || heading.closest('.contribute, #usernotes')) {
             return;
         }
         const text = heading.textContent.replace(/¶/g, '').replace(/\s+/g, ' ').trim();
