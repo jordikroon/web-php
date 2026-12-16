@@ -281,6 +281,10 @@
     box-decoration-break: clone;
 }
 
+.docs .content table.doctable td:not(:first-child) {
+    overflow-wrap: anywhere;
+}
+
 /* --- Parameters and inline code --------------------------------------------- */
 
 /* Inline code, as big as the old manual's. (Kept below the synopses' and the
