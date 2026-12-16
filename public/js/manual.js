@@ -53,6 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    initJumpToSection(content);
     scrollSidebarToCurrent();
     initUserNotes();
     initShortcuts(content);
@@ -150,6 +151,46 @@ function initShortcuts(content) {
         lastKey = event.key;
         lastKeyTime = event.timeStamp;
     });
+}
+
+function initJumpToSection(content) {
+    const sidebar = document.querySelector('.page-sidebar-nav .page-sidebar-body');
+    if (!sidebar) {
+        return;
+    }
+
+    const items = [];
+    content.querySelectorAll('div[id] > h3, h3[id]').forEach((heading) => {
+        if (heading.closest('.contribute, #usernotes')) {
+            return;
+        }
+        const text = heading.textContent.replace(/¶/g, '').replace(/\s+/g, ' ').trim();
+        if (text === '') {
+            return;
+        }
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = `#${heading.id || heading.parentElement.id}`;
+        link.textContent = text;
+        item.append(link);
+        items.push(item);
+    });
+    if (items.length < 2) {
+        return;
+    }
+
+    const panel = document.createElement('div');
+    panel.className = 'panel page-sidebar-jump';
+    const headline = document.createElement('div');
+    headline.className = 'headline';
+    headline.textContent = 'On this page';
+    const body = document.createElement('div');
+    body.className = 'body';
+    const list = document.createElement('ul');
+    list.append(...items);
+    body.append(list);
+    panel.append(headline, body);
+    sidebar.prepend(panel);
 }
 
 /*
