@@ -47,24 +47,30 @@ function manual_notes($notes):void {
     }
 
     $userContributedNotes = autogen('user_contributed_notes', $LANG);
-    echo <<<END_USERNOTE_HEADER
-<section id="usernotes">
- <div class="head">
-  <h3 class="title">$userContributedNotes {$noteCountHtml}</h3>
- </div>
-END_USERNOTE_HEADER;
 
-    // If we have no notes, then inform the user
     if ($num_notes === 0) {
         $noUserContributedNotes = autogen('no_user_notes', $LANG);
-        echo "\n <div class=\"note\">$noUserContributedNotes</div>";
+        echo <<<END_USERNOTE_HEADER
+<section id="usernotes">
+ <div class="head">
+  <h3 class="title">$userContributedNotes</h3>
+ </div>
+ <div class="note">$noUserContributedNotes</div>
+END_USERNOTE_HEADER;
     } else {
-        // If we have notes, print them out
+        echo <<<END_USERNOTE_HEADER
+<section id="usernotes">
+ <details class="usernotes-toggle">
+  <summary class="head">
+   <h3 class="title">$userContributedNotes {$noteCountHtml}</h3>
+  </summary>
+END_USERNOTE_HEADER;
         echo '<div id="allnotes">';
         foreach ($notes as $note) {
             manual_note_display($note);
         }
         echo "</div>\n";
+        echo " </details>\n";
     }
     echo "<div class=\"foot\">$disabled</div>\n";
     echo "</section>";

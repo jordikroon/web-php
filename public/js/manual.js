@@ -178,6 +178,20 @@ function initUserNotes() {
         return;
     }
 
+    // Notes start collapsed; open them when the URL points at one (or at the
+    // section itself), then scroll it back into view.
+    const toggle = usernotes.querySelector('.usernotes-toggle');
+    const openForHash = () => {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const target = id && document.getElementById(id);
+        if (toggle && target && (target === usernotes || toggle.contains(target))) {
+            toggle.open = true;
+            target.scrollIntoView();
+        }
+    };
+    openForHash();
+    window.addEventListener('hashchange', openForHash);
+
     // Fade out notes the more they're voted down (to 35% at -5).
     usernotes.querySelectorAll('.note .tally').forEach((tally) => {
         const votes = parseInt(tally.textContent, 10);

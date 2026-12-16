@@ -494,6 +494,39 @@
     line-height: 1.75rem;
 }
 
+/* Collapsed by default: the heading is the toggle, with a chevron after it. */
+.usernotes-toggle > summary {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    list-style: none;
+    cursor: pointer;
+}
+
+.usernotes-toggle > summary::-webkit-details-marker {
+    display: none;
+}
+
+.usernotes-toggle > summary::after {
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    margin-top: -.25rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform .15s;
+}
+
+.usernotes-toggle[open] > summary::after {
+    margin-top: .25rem;
+    transform: rotate(-135deg);
+}
+
+.usernotes-toggle > summary:hover .title {
+    color: var(--ink);
+}
+
 #usernotes .count {
     margin-left: .5rem;
     color: var(--muted);
