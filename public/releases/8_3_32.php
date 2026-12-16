@@ -1,6 +1,6 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'releases/8_3_32.php';
-require_once __DIR__ . '/../../include/prepend.inc';
+include_once __DIR__ . '/../../include/prepend.inc';
 site_header('PHP 8.3.32 Release Announcement');
 ?>
 <p>The PHP development team announces the immediate availability of PHP 8.3.32. This is a security release.</p>

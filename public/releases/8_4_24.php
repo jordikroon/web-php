@@ -1,6 +1,6 @@
 <?php
 $_SERVER['BASE_PAGE'] = 'releases/8_4_24.php';
-require_once __DIR__ . '/../../include/prepend.inc';
+include_once __DIR__ . '/../../include/prepend.inc';
 site_header('PHP 8.4.24 Release Announcement', ['cache' => true, 'cache_control' => 30 * 60]);
 ?>
 <p>The PHP development team announces the immediate availability of PHP 8.4.24. This is a security release.</p>

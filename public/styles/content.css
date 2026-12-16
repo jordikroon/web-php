@@ -153,8 +153,13 @@
         overscroll-behavior: contain;
     }
 
+    .page-sidebar.page-sidebar-nav .panel {
+        padding-right: .75rem;
+    }
+
     .page-sidebar-nav .panel > .body {
         max-height: calc(100vh - var(--sticky-header, 0px) - 10rem);
+        padding-right: .75rem;
         overflow-y: auto;
         overscroll-behavior: contain;
     }
