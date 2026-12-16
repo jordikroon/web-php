@@ -85,7 +85,7 @@
 
 .docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis, .fieldsynopsis, .classsynopsis, .enumsynopsis, .funcsynopsis) {
     margin-top: 1rem;
-    padding: 1rem 1.25rem;
+    padding: .75rem 1rem;
     border: 1px solid var(--line);
     border-radius: .75rem;
     background: var(--editor-canvas);
@@ -259,7 +259,7 @@
 }
 
 .docs .content .example-contents > .phpcode {
-    padding: 1rem 1.25rem;
+    padding: .75rem 1rem;
     border: 1px solid var(--line);
     border-radius: .75rem;
     background: var(--editor-canvas);
@@ -267,6 +267,14 @@
     font-size: .875rem;
     line-height: 1.5rem;
     overflow-x: auto;
+}
+
+/* Give code boxes more room on larger devices. */
+@media (min-width: 40rem) {
+    .docs .content :where(.methodsynopsis, .constructorsynopsis, .destructorsynopsis, .fieldsynopsis, .classsynopsis, .enumsynopsis, .funcsynopsis),
+    .docs .content .example-contents > .phpcode {
+        padding: 1rem 1.25rem;
+    }
 }
 
 /* The box is the .phpcode around it. */

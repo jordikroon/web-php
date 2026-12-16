@@ -417,7 +417,7 @@
 }
 
 .content pre {
-    padding: 1rem 1.25rem;
+    padding: .75rem 1rem;
     border: 1px solid var(--line);
     border-radius: .75rem;
     background: var(--editor-canvas);
@@ -448,8 +448,16 @@
 
 .content pre[class*="language-"] {
     margin: 0;
-    padding: 1rem 1.25rem;
+    padding: .75rem 1rem;
     background: var(--editor-canvas);
+}
+
+/* Give code blocks more room on larger devices. */
+@media (min-width: 40rem) {
+    .content pre,
+    .content pre[class*="language-"] {
+        padding: 1rem 1.25rem;
+    }
 }
 
 .content pre[class*="language-"].line-numbers {
