@@ -3,6 +3,19 @@
  * PhD generates for the manual, the user notes and the page's own extras.
  */
 
+/* --- Width ---------------------------------------------------------------- */
+
+/* Give manual wider page than the rest of the site to support wider elements
+   like tables, wider code, sypnoses */
+.docs {
+    --page-width: 1440px;
+}
+
+/* Allow parameter lists and notes to expand to hold wider tables and code. */
+.docs .content :where(dl, blockquote) {
+    max-width: none;
+}
+
 /* --- Titles --------------------------------------------------------------- */
 
 /* The page's own title, in place of the title band's. */
@@ -258,6 +271,20 @@
 
 .docs .content table.doctable tbody tr:last-child > * {
     border-bottom: 0;
+}
+
+/* Stripes can't follow cells that span rows (e.g. debug_backtrace's options),
+   so those tables rely on the row borders alone. */
+.docs .content table.doctable:has(td[rowspan]) tbody tr > * {
+    background: none;
+}
+
+/* Let long code wrap, so the table fits its column (or note) instead of spilling
+   out and crushing the other columns. */
+.docs .content table.doctable td code {
+    overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 
 /* --- Parameters and inline code --------------------------------------------- */

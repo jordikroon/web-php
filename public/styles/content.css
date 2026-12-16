@@ -65,7 +65,9 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: linear-gradient(to right, transparent calc(50% - 640px), var(--line) calc(50% - 640px), var(--line) calc(50% - 639px), transparent calc(50% - 639px), transparent calc(50% + 639px), var(--line) calc(50% + 639px), var(--line) calc(50% + 640px), transparent calc(50% + 640px));
+    /* At the page's edges, wherever --page-width puts them (e.g. the manual's). */
+    --edge: calc(var(--page-width) / 2);
+    background-image: linear-gradient(to right, transparent calc(50% - var(--edge)), var(--line) calc(50% - var(--edge)), var(--line) calc(50% - var(--edge) + 1px), transparent calc(50% - var(--edge) + 1px), transparent calc(50% + var(--edge) - 1px), var(--line) calc(50% + var(--edge) - 1px), var(--line) calc(50% + var(--edge)), transparent calc(50% + var(--edge)));
 }
 
 .page-header {
