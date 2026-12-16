@@ -35,6 +35,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Label each table cell with its column's heading, for the stacked layout
+    // tables get on phones.
+    content.querySelectorAll('table.doctable').forEach((table) => {
+        const headings = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+        if (headings.length === 0) {
+            return;
+        }
+        table.querySelectorAll('tbody tr').forEach((row) => {
+            let column = 0;
+            [...row.cells].forEach((cell) => {
+                if (headings[column]) {
+                    cell.dataset.label = headings[column];
+                }
+                column += cell.colSpan;
+            });
+        });
+    });
+
     scrollSidebarToCurrent();
     initUserNotes();
     initShortcuts(content);

@@ -285,6 +285,66 @@
     overflow-wrap: anywhere;
 }
 
+/* Drop docs tables to stacked rows instead of horizontal columns on mobile */
+@media (max-width: 40rem) {
+    .docs .content table.doctable,
+    .docs .content table.doctable :where(tbody, tr, td) {
+        display: block;
+    }
+
+    .docs .content table.doctable thead {
+        display: none;
+    }
+
+    /* The card moves to the body, so the caption stays above it. */
+    .docs .content table.doctable {
+        border: 0;
+        border-radius: 0;
+        background: none;
+    }
+
+    .docs .content table.doctable caption {
+        display: block;
+    }
+
+    .docs .content table.doctable tbody {
+        border: 1px solid var(--line);
+        border-radius: .75rem;
+        background: var(--surface);
+        overflow: hidden;
+    }
+
+    .docs .content table.doctable td {
+        border-bottom: 0;
+        padding-block: .375rem;
+    }
+
+    .docs .content table.doctable tr > td:first-child {
+        padding-top: .75rem;
+    }
+
+    .docs .content table.doctable tr > td:last-child {
+        padding-bottom: .75rem;
+    }
+
+    .docs .content table.doctable tbody tr:not(:last-child) {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .docs .content table.doctable td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--muted);
+        font-size: .75rem;
+        line-height: 1.25rem;
+        font-weight: 500;
+    }
+
+    .docs .content table.doctable td.empty {
+        display: none;
+    }
+}
+
 /* --- Parameters and inline code --------------------------------------------- */
 
 /* Inline code, as big as the old manual's. (Kept below the synopses' and the
