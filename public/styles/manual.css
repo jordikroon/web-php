@@ -314,9 +314,12 @@
         overflow: hidden;
     }
 
+    /* Each cell has the full width now, so even the first column's names may
+       break rather than spill out of the card. */
     .docs .content table.doctable td {
         border-bottom: 0;
         padding-block: .375rem;
+        overflow-wrap: anywhere;
     }
 
     .docs .content table.doctable tr > td:first-child {
@@ -331,13 +334,32 @@
         border-bottom: 1px solid var(--line);
     }
 
+    /* Each value gets its column's heading in a narrow column to its left
+       (hanging, as cells hold loose text and links a grid would split up)... */
+    .docs .content table.doctable td[data-label] {
+        padding-left: 7.5rem;
+    }
+
     .docs .content table.doctable td[data-label]::before {
         content: attr(data-label);
-        display: block;
+        float: left;
+        width: 6rem;
+        margin-left: -6.5rem;
         color: var(--muted);
-        font-size: .75rem;
-        line-height: 1.25rem;
+        font-size: .8125rem;
         font-weight: 500;
+        overflow-wrap: anywhere;
+    }
+
+    /* First cell, usually row name, acts as the title. */
+    .docs .content table.doctable tr > td[data-label]:first-child {
+        padding-left: 1rem;
+        color: var(--ink);
+        font-weight: 600;
+    }
+
+    .docs .content table.doctable tr > td[data-label]:first-child::before {
+        content: none;
     }
 
     .docs .content table.doctable td.empty {
